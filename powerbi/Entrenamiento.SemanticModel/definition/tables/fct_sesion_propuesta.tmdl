@@ -1,0 +1,63 @@
+table fct_sesion_propuesta
+	lineageTag: 5fbbdfe4-41ab-5bca-b480-c4af72b937a3
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dcd4b261-9cec-5726-9373-147da5f5dfe2
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column dia
+		dataType: string
+		lineageTag: 59b9fb99-a5aa-5ef2-bced-6ac6afc5c4e2
+		summarizeBy: none
+		sourceColumn: dia
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column sesion
+		dataType: string
+		lineageTag: 60d0c284-511e-5a38-8fad-94596d8a017e
+		summarizeBy: none
+		sourceColumn: sesion
+
+		annotation SummarizationSetBy = User
+
+	column detalle
+		dataType: string
+		isHidden
+		lineageTag: 2462d809-53fa-550d-b83c-61a19bd70e4b
+		summarizeBy: none
+		sourceColumn: detalle
+
+		annotation SummarizationSetBy = User
+
+	column intensidad
+		dataType: string
+		lineageTag: a072a398-69af-5ada-82af-e155d93198f5
+		summarizeBy: none
+		sourceColumn: intensidad
+
+		annotation SummarizationSetBy = User
+
+	partition fct_sesion_propuesta = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_sesion_propuesta.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"orden", Int64.Type},
+						{"dia", type text},
+						{"sesion", type text},
+						{"detalle", type text},
+						{"intensidad", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

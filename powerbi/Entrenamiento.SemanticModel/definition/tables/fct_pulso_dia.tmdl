@@ -1,0 +1,47 @@
+/// Pulso cada 5 minutos, de Polar.
+table fct_pulso_dia
+	lineageTag: 55eb415b-7701-52d2-90a4-eebfbefa3b9f
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9c26a6aa-c2b1-50c6-87b2-4d90b80ba234
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column momento
+		dataType: dateTime
+		formatString: hh:nn
+		lineageTag: c8a8e254-3937-5ef7-96ab-11cc106d7767
+		summarizeBy: none
+		sourceColumn: momento
+
+		annotation SummarizationSetBy = User
+
+	column fc
+		dataType: int64
+		formatString: 0
+		lineageTag: ed97aa73-f19f-53d6-94a9-b1916764d85d
+		summarizeBy: none
+		sourceColumn: fc
+
+		annotation SummarizationSetBy = User
+
+	partition fct_pulso_dia = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_pulso_dia.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"momento", type datetime},
+						{"fc", Int64.Type}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

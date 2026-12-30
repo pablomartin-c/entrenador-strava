@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "actividades",
+  "displayName": "Actividades",
+  "displayOption": "FitToWidth",
+  "height": 1106,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "filtro",
+      "target": "calendario",
+      "type": "NoFilter"
+    },
+    {
+      "source": "deporte",
+      "target": "calendario",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lista",
+      "target": "calendario",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pulso",
+      "target": "calendario",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pulso",
+      "target": "lista",
+      "type": "NoFilter"
+    }
+  ]
+}

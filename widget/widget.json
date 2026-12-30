@@ -1,0 +1,26 @@
+{
+ "skill": "b2231ac8.57673644",
+ "harness": "1.1",
+ "name": "Mi semana",
+ "prompt": "Mi semana: las sesiones que tocan (carrera x2, empuje, tirón, pierna/pliometría y fútbol). Las marco con un toque, veo cuántas me quedan y se reinicia el lunes. Los viernes también puedo entrenar. Con estilo Strava, sin su logotipo.",
+ "look": {
+  "level": 3,
+  "style": "Weekly activity bars",
+  "idea": "Cuántos entrenos quedan esta semana",
+  "hero": "Entrenos que faltan y las barras de la semana",
+  "archetype": "chart",
+  "palette": "blanco, naranja, tinta casi negra",
+  "type": "default"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

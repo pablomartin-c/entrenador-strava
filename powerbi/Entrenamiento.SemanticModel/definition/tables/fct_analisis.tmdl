@@ -1,0 +1,70 @@
+table fct_analisis
+	lineageTag: cd96da6c-3a9b-5ebc-b087-4b170a212c59
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: 4d7aa0e9-5acb-5e34-8f9d-613c3e6ad9f6
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column veredicto
+		dataType: string
+		lineageTag: f8b25af8-a016-555c-bef7-ee5364e10f41
+		summarizeBy: none
+		sourceColumn: veredicto
+
+		annotation SummarizationSetBy = User
+
+	column analisis
+		dataType: string
+		lineageTag: 0df684a0-f1af-5394-b3c7-3849fee1f92a
+		summarizeBy: none
+		sourceColumn: analisis
+
+		annotation SummarizationSetBy = User
+
+	column mejora
+		dataType: string
+		lineageTag: 4280b3a0-17b4-5bf0-a2fe-e5001c50c24d
+		summarizeBy: none
+		sourceColumn: mejora
+
+		annotation SummarizationSetBy = User
+
+	column siguiente
+		dataType: string
+		lineageTag: 66c0da7f-3ece-5332-9f04-2085115d0523
+		summarizeBy: none
+		sourceColumn: siguiente
+
+		annotation SummarizationSetBy = User
+
+	column tarjeta
+		dataType: string
+		isHidden
+		lineageTag: 6f85fa93-b3d7-59cd-a241-7c9619d676df
+		summarizeBy: none
+		sourceColumn: tarjeta
+
+		annotation SummarizationSetBy = User
+
+	partition fct_analisis = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_analisis.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"veredicto", type text},
+						{"analisis", type text},
+						{"mejora", type text},
+						{"siguiente", type text},
+						{"tarjeta", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

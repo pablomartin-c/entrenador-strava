@@ -1,0 +1,102 @@
+table fct_segmento
+	lineageTag: 67dcd376-9b60-54b1-9db6-e175dd8b78eb
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: 8248c930-923f-5337-9777-d7be2f4045e4
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 1e2069b5-f875-52d8-bd74-a1a1cec7676d
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: d670982e-4c95-5236-b5e6-e30cbf9fa6dd
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column segmento_id
+		dataType: string
+		lineageTag: ef0badd5-7a24-512c-9dad-a2a0e17af4eb
+		summarizeBy: none
+		sourceColumn: segmento_id
+
+		annotation SummarizationSetBy = User
+
+	column segmento
+		dataType: string
+		lineageTag: 8b60d796-f8cf-538c-bdc1-ec43cb229e51
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = User
+
+	column distancia_m
+		dataType: double
+		lineageTag: 60798729-8357-5cca-a59b-0edb5e141afa
+		summarizeBy: none
+		sourceColumn: distancia_m
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_s
+		dataType: int64
+		formatString: 0
+		lineageTag: a68afd97-e536-5f03-a53c-74bd1bf89213
+		summarizeBy: none
+		sourceColumn: tiempo_s
+
+		annotation SummarizationSetBy = User
+
+	column fc_media
+		dataType: double
+		lineageTag: 18f6b45f-9ca1-5826-a87f-0e69772de088
+		summarizeBy: none
+		sourceColumn: fc_media
+
+		annotation SummarizationSetBy = User
+
+	column potencia_media_w
+		dataType: double
+		lineageTag: a77a417c-499b-59f0-9049-319281c26701
+		summarizeBy: none
+		sourceColumn: potencia_media_w
+
+		annotation SummarizationSetBy = User
+
+	partition fct_segmento = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_segmento.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"fecha", type date},
+						{"deporte", type text},
+						{"segmento_id", type text},
+						{"segmento", type text},
+						{"distancia_m", type number},
+						{"tiempo_s", Int64.Type},
+						{"fc_media", type number},
+						{"potencia_media_w", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

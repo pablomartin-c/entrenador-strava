@@ -1,0 +1,5 @@
+/// Carpeta con los Parquet que genera src/limpiar.py
+expression CarpetaDatos = "C:\ruta\al\proyecto\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6ce720d5-e044-59df-8141-2031f5e80eca
+
+	annotation PBI_ResultType = Text

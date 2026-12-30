@@ -1,0 +1,24 @@
+table dim_ejercicio
+	lineageTag: 29b824fa-faec-50fc-9cf0-f918b14b9994
+
+	column ejercicio
+		dataType: string
+		isKey
+		lineageTag: 9d0beb07-4d68-54f2-b659-e2e8d0ade2cd
+		summarizeBy: none
+		sourceColumn: ejercicio
+
+		annotation SummarizationSetBy = User
+
+	partition dim_ejercicio = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_ejercicio.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"ejercicio", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

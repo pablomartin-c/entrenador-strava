@@ -1,0 +1,131 @@
+table fct_vuelta
+	lineageTag: e93ef694-e6bb-597a-a104-6c2984a282a7
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: 32e4b238-97d3-54a2-8e58-ec4cfe5fa261
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 4decd310-6bd4-54de-9f3e-ae4e06ef301a
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: 29f1b070-1680-5759-9bf5-0ce3cc2beaf8
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column vuelta
+		dataType: int64
+		formatString: 0
+		lineageTag: d0681ed1-5434-506d-80e0-53795f3c3f02
+		summarizeBy: none
+		sourceColumn: vuelta
+
+		annotation SummarizationSetBy = User
+
+	column distancia_m
+		dataType: double
+		lineageTag: 191c1185-4123-5b7e-99ea-7eeb30fa4929
+		summarizeBy: none
+		sourceColumn: distancia_m
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_movimiento_s
+		dataType: int64
+		formatString: 0
+		lineageTag: e537e022-6eff-5f9e-932c-6c5dd34d158a
+		summarizeBy: none
+		sourceColumn: tiempo_movimiento_s
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_total_s
+		dataType: int64
+		formatString: 0
+		lineageTag: eb77fc87-82ce-5f92-a246-c3288921e041
+		summarizeBy: none
+		sourceColumn: tiempo_total_s
+
+		annotation SummarizationSetBy = User
+
+	column desnivel_m
+		dataType: double
+		lineageTag: c0a1ee6c-e60b-5ace-ad5e-1a3d5aac39fe
+		summarizeBy: none
+		sourceColumn: desnivel_m
+
+		annotation SummarizationSetBy = User
+
+	column fc_media
+		dataType: double
+		lineageTag: e96db454-7bc2-5a45-8e8e-e06b0c46f1c3
+		summarizeBy: none
+		sourceColumn: fc_media
+
+		annotation SummarizationSetBy = User
+
+	column fc_max
+		dataType: double
+		lineageTag: d96290da-ff0f-5fe9-9ff7-e51772bd8e2b
+		summarizeBy: none
+		sourceColumn: fc_max
+
+		annotation SummarizationSetBy = User
+
+	column cadencia_media
+		dataType: double
+		lineageTag: 96204bf4-a615-5f66-aabf-76171abaed92
+		summarizeBy: none
+		sourceColumn: cadencia_media
+
+		annotation SummarizationSetBy = User
+
+	column potencia_media_w
+		dataType: double
+		lineageTag: aef89a02-6814-5978-8755-f22e430a5868
+		summarizeBy: none
+		sourceColumn: potencia_media_w
+
+		annotation SummarizationSetBy = User
+
+	partition fct_vuelta = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_vuelta.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"fecha", type date},
+						{"deporte", type text},
+						{"vuelta", Int64.Type},
+						{"distancia_m", type number},
+						{"tiempo_movimiento_s", Int64.Type},
+						{"tiempo_total_s", Int64.Type},
+						{"desnivel_m", type number},
+						{"fc_media", type number},
+						{"fc_max", type number},
+						{"cadencia_media", type number},
+						{"potencia_media_w", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

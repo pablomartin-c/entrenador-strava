@@ -1,0 +1,132 @@
+/// Datos descriptivos de cada actividad.
+table dim_actividad
+	lineageTag: a7a12d0c-4988-5c54-bf30-01e3a9ee8d0f
+
+	column actividad_id
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: c4c5a156-7561-5990-9699-160a74f713ab
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column nombre
+		dataType: string
+		lineageTag: f22ab750-1d75-580e-88ea-698f0973be46
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = User
+
+	column tipo_sesion
+		dataType: string
+		lineageTag: 33da697c-4921-5bf8-8d0c-b2f5912298b7
+		summarizeBy: none
+		sourceColumn: tipo_sesion
+
+		annotation SummarizationSetBy = User
+
+	column descripcion
+		dataType: string
+		lineageTag: 00f917ff-f4fa-5956-8d6d-b6d6eb1a5d53
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = User
+
+	column inicio_local
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e5e598e7-cdca-58f3-b4de-ca17a4ca15fc
+		summarizeBy: none
+		sourceColumn: inicio_local
+
+		annotation SummarizationSetBy = User
+
+	column fc_dudosa
+		dataType: boolean
+		lineageTag: 6ed6d047-1640-5be6-9e2c-451e06c36524
+		summarizeBy: none
+		sourceColumn: fc_dudosa
+
+		annotation SummarizationSetBy = User
+
+	column trazado_svg
+		dataType: string
+		isHidden
+		lineageTag: b4e13877-8a61-5b48-955c-bcb288906702
+		summarizeBy: none
+		sourceColumn: trazado_svg
+
+		annotation SummarizationSetBy = User
+
+	column tiene_detalle
+		dataType: boolean
+		lineageTag: 46044de4-d9d4-50fa-90bd-62aa27b81ba5
+		summarizeBy: none
+		sourceColumn: tiene_detalle
+
+		annotation SummarizationSetBy = User
+
+	column orden_reciente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac062e3e-7cc4-575e-8bb8-8fa57c07de96
+		summarizeBy: none
+		sourceColumn: orden_reciente
+
+		annotation SummarizationSetBy = User
+
+	column detalle
+		dataType: string
+		isHidden
+		lineageTag: 5504103e-b42d-5c60-8ac9-460940793fca
+		summarizeBy: none
+		sourceColumn: detalle
+
+		annotation SummarizationSetBy = User
+
+	column bloques
+		dataType: string
+		isHidden
+		lineageTag: 3cf8a2c7-8d72-5354-b90e-e4a7797e12d7
+		summarizeBy: none
+		sourceColumn: bloques
+
+		annotation SummarizationSetBy = User
+
+	column zonas
+		dataType: string
+		isHidden
+		lineageTag: 5cd452ab-3f9e-5054-b3b6-947b784d6e45
+		summarizeBy: none
+		sourceColumn: zonas
+
+		annotation SummarizationSetBy = User
+
+	partition dim_actividad = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_actividad.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"nombre", type text},
+						{"tipo_sesion", type text},
+						{"descripcion", type text},
+						{"inicio_local", type datetime},
+						{"fc_dudosa", type logical},
+						{"trazado_svg", type text},
+						{"tiene_detalle", type logical},
+						{"orden_reciente", Int64.Type},
+						{"detalle", type text},
+						{"bloques", type text},
+						{"zonas", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

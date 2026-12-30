@@ -1,0 +1,36 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "dim_calendario", "dim_tipo_entreno", "dim_actividad", "dim_zapatilla", "dim_ejercicio", "dim_zona_fc", "fct_actividad", "fct_vuelta", "fct_mejor_esfuerzo", "fct_segmento", "fct_serie_fuerza", "fct_marca_oficial", "fct_plan", "fct_objetivo", "fct_consejo", "fct_tarjeta", "dim_musculo", "fct_salud", "fct_pulso_dia", "fct_analisis", "fct_resumen_claude", "fct_sesion_propuesta", "fct_muestra", "Medidas"]
+
+ref table dim_calendario
+ref table dim_tipo_entreno
+ref table dim_actividad
+ref table dim_zapatilla
+ref table dim_ejercicio
+ref table dim_zona_fc
+ref table fct_actividad
+ref table fct_vuelta
+ref table fct_mejor_esfuerzo
+ref table fct_segmento
+ref table fct_serie_fuerza
+ref table fct_marca_oficial
+ref table fct_plan
+ref table fct_objetivo
+ref table fct_consejo
+ref table fct_tarjeta
+ref table dim_musculo
+ref table fct_salud
+ref table fct_pulso_dia
+ref table fct_analisis
+ref table fct_resumen_claude
+ref table fct_sesion_propuesta
+ref table fct_muestra
+ref table Medidas

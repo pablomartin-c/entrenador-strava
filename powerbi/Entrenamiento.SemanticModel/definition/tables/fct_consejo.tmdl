@@ -1,0 +1,84 @@
+/// Consejos de la semana, calculados en src/consejos.py.
+table fct_consejo
+	lineageTag: d5514e35-dcfe-5686-9d2e-b04308f4170b
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0bdf5523-6b7c-5030-9f6d-ac491e75f9f1
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b6ab55b8-3ac5-56e5-9f81-7b13c397bace
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column grupo
+		dataType: string
+		lineageTag: 87a75325-79a5-5fff-b2e6-c50b418a26b0
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = User
+
+	column area
+		dataType: string
+		lineageTag: e77877e0-7fb5-59da-a090-0cae4851860e
+		summarizeBy: none
+		sourceColumn: area
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column consejo
+		dataType: string
+		lineageTag: 41210ff1-44bd-5588-acf2-fd2f4f147e91
+		summarizeBy: none
+		sourceColumn: consejo
+
+		annotation SummarizationSetBy = User
+
+	column motivo
+		dataType: string
+		lineageTag: d0b9d7cb-4a59-533f-90ec-b757ec60ea37
+		summarizeBy: none
+		sourceColumn: motivo
+
+		annotation SummarizationSetBy = User
+
+	column origen_carga
+		dataType: string
+		lineageTag: a45cb17b-583c-5cd5-9308-f599daf8a96e
+		summarizeBy: none
+		sourceColumn: origen_carga
+
+		annotation SummarizationSetBy = User
+
+	partition fct_consejo = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_consejo.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"orden", Int64.Type},
+						{"fecha", type date},
+						{"grupo", type text},
+						{"area", type text},
+						{"consejo", type text},
+						{"motivo", type text},
+						{"origen_carga", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

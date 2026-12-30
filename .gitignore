@@ -1,0 +1,36 @@
+# Datos personales y GPS: nunca se suben
+/data/**
+!/data/
+!/data/raw/
+!/data/processed/
+!/data/manual/
+!/data/**/.gitkeep
+*.csv
+*.gpx
+*.gpx.gz
+*.fit
+*.fit.gz
+*.tcx
+*.tcx.gz
+*.zip
+*.parquet
+*.xlsx
+
+# Power BI: estos archivos guardan datos o ajustes locales
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.ipynb
+
+# Credenciales
+.env
+.strava_tokens.json
+.polar_tokens.json
+powerbi_anterior/
+actualizacion*.zip

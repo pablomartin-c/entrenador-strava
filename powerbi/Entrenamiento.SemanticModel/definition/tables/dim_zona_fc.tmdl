@@ -1,0 +1,53 @@
+table dim_zona_fc
+	lineageTag: 25fbdcaf-3d05-594b-acf3-7abf77d4b358
+
+	column zona_fc
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: cd9bbcda-b930-53f0-9d4d-25a0e70f0162
+		summarizeBy: none
+		sourceColumn: zona_fc
+
+		annotation SummarizationSetBy = User
+
+	column nombre
+		dataType: string
+		lineageTag: 8c5ce10d-b24f-5abc-bd31-c94976204491
+		summarizeBy: none
+		sourceColumn: nombre
+		sortByColumn: zona_fc
+
+		annotation SummarizationSetBy = User
+
+	column fc_desde
+		dataType: double
+		lineageTag: 43c4b9c4-a9d2-5c7f-a4d6-db78de962443
+		summarizeBy: none
+		sourceColumn: fc_desde
+
+		annotation SummarizationSetBy = User
+
+	column fc_hasta
+		dataType: double
+		lineageTag: 433476b3-89ab-5fc9-a2eb-748099f19df4
+		summarizeBy: none
+		sourceColumn: fc_hasta
+
+		annotation SummarizationSetBy = User
+
+	partition dim_zona_fc = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_zona_fc.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"zona_fc", Int64.Type},
+						{"nombre", type text},
+						{"fc_desde", type number},
+						{"fc_hasta", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,190 @@
+/// Una fila por segundo registrado por el reloj.
+table fct_muestra
+	lineageTag: 89641f94-1f07-5a5a-b0ce-92a034b16f3a
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: 25895b4e-b672-5350-9386-7a7e51630266
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 29484ca0-a296-5d82-875e-a0192e6a0089
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: ae7de874-3425-50f3-b447-06ecbcad2a06
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column segundo
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c804539-823e-50fe-a6d3-64dedd7aeaa7
+		summarizeBy: none
+		sourceColumn: segundo
+
+		annotation SummarizationSetBy = User
+
+	column distancia_m
+		dataType: double
+		lineageTag: 3ad639f0-a49a-56c9-a7e9-293bcd22507c
+		summarizeBy: none
+		sourceColumn: distancia_m
+
+		annotation SummarizationSetBy = User
+
+	column altitud_m
+		dataType: double
+		lineageTag: 7e70d396-53c5-5ae9-8e7b-1a85e070ca2a
+		summarizeBy: none
+		sourceColumn: altitud_m
+
+		annotation SummarizationSetBy = User
+
+	column velocidad_ms
+		dataType: double
+		lineageTag: 946fe84c-ad8d-5eb7-ac06-da8f18829010
+		summarizeBy: none
+		sourceColumn: velocidad_ms
+
+		annotation SummarizationSetBy = User
+
+	column fc
+		dataType: int64
+		formatString: 0
+		lineageTag: 53508be2-a4f5-54c0-9e8c-f7a40fbc5e07
+		summarizeBy: none
+		sourceColumn: fc
+
+		annotation SummarizationSetBy = User
+
+	column cadencia
+		dataType: double
+		lineageTag: 6c59bcd1-4579-5213-a713-160274b0c9ac
+		summarizeBy: none
+		sourceColumn: cadencia
+
+		annotation SummarizationSetBy = User
+
+	column potencia_w
+		dataType: double
+		lineageTag: 201e7dee-8cd0-5411-9e1a-c5b30f81a3bd
+		summarizeBy: none
+		sourceColumn: potencia_w
+
+		annotation SummarizationSetBy = User
+
+	column temperatura_c
+		dataType: double
+		lineageTag: 362bc303-8ae0-5ab6-ba40-69cf9c998c1f
+		summarizeBy: none
+		sourceColumn: temperatura_c
+
+		annotation SummarizationSetBy = User
+
+	column pendiente_pct
+		dataType: double
+		lineageTag: 2c16ce0d-6668-5930-b2af-43d68a6a2b05
+		summarizeBy: none
+		sourceColumn: pendiente_pct
+
+		annotation SummarizationSetBy = User
+
+	column en_movimiento
+		dataType: boolean
+		lineageTag: ea47432c-e5ae-5bed-99f7-891acc5575be
+		summarizeBy: none
+		sourceColumn: en_movimiento
+
+		annotation SummarizationSetBy = User
+
+	column latitud
+		dataType: double
+		lineageTag: 0f8b180f-e349-5419-9008-7d84cc59418e
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitud
+
+		annotation SummarizationSetBy = User
+
+	column longitud
+		dataType: double
+		lineageTag: 09b8d27b-802f-5990-bd5b-e6aab64c6867
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitud
+
+		annotation SummarizationSetBy = User
+
+	column zona_fc
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: decbad60-c591-52ce-9aeb-e28719ddc82d
+		summarizeBy: none
+		sourceColumn: zona_fc
+
+		annotation SummarizationSetBy = User
+
+	column minuto
+		dataType: double
+		lineageTag: 1051b146-fda8-5f86-85e8-da0e6bf71d41
+		summarizeBy: none
+		sourceColumn: minuto
+
+		annotation SummarizationSetBy = User
+
+	column duracion_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d6d58e4-f5d9-529a-b717-2fde9df47b14
+		summarizeBy: none
+		sourceColumn: duracion_s
+
+		annotation SummarizationSetBy = User
+
+	partition fct_muestra = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_muestra.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"fecha", type date},
+						{"deporte", type text},
+						{"segundo", Int64.Type},
+						{"distancia_m", type number},
+						{"altitud_m", type number},
+						{"velocidad_ms", type number},
+						{"fc", Int64.Type},
+						{"cadencia", type number},
+						{"potencia_w", type number},
+						{"temperatura_c", type number},
+						{"pendiente_pct", type number},
+						{"en_movimiento", type logical},
+						{"latitud", type number},
+						{"longitud", type number},
+						{"zona_fc", Int64.Type},
+						{"minuto", type number},
+						{"duracion_s", Int64.Type}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

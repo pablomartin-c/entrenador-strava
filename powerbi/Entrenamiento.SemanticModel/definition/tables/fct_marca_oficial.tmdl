@@ -1,0 +1,65 @@
+table fct_marca_oficial
+	lineageTag: f0346fb4-141e-51b0-a18b-3ff72b20a900
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: b53d692c-9b7a-5b28-bb3d-6c0a730b60dc
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column carrera
+		dataType: string
+		lineageTag: 2fd94cf7-819e-585c-af16-dc8acccd167a
+		summarizeBy: none
+		sourceColumn: carrera
+
+		annotation SummarizationSetBy = User
+
+	column distancia_m
+		dataType: double
+		lineageTag: eb22d8e7-0d58-53e6-8e5f-9a7fcb96f47b
+		summarizeBy: none
+		sourceColumn: distancia_m
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 33fe26fc-8d27-5cd3-9102-91ae884f8784
+		summarizeBy: none
+		sourceColumn: tiempo_s
+
+		annotation SummarizationSetBy = User
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: eec11c9c-d679-5d3b-824d-b126eac25480
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	partition fct_marca_oficial = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_marca_oficial.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"carrera", type text},
+						{"distancia_m", type number},
+						{"tiempo_s", Int64.Type},
+						{"deporte", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

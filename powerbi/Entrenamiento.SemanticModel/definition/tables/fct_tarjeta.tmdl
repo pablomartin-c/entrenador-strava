@@ -1,0 +1,47 @@
+/// Tarjetas dibujadas en Python.
+table fct_tarjeta
+	lineageTag: a16e8890-8472-5a7a-bfdc-e52fca627c0f
+
+	column tarjeta
+		dataType: string
+		isHidden
+		lineageTag: eef041fa-5ab1-5d25-af2b-526c93ed86b0
+		summarizeBy: none
+		sourceColumn: tarjeta
+
+		annotation SummarizationSetBy = User
+
+	column inicio_semana
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cec0ec9c-95d4-59c4-8d12-9da74ba35133
+		summarizeBy: none
+		sourceColumn: inicio_semana
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column imagen
+		dataType: string
+		isHidden
+		lineageTag: 92cc82be-3cc4-575b-873e-ec8acf82d0fc
+		summarizeBy: none
+		sourceColumn: imagen
+
+		annotation SummarizationSetBy = User
+
+	partition fct_tarjeta = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_tarjeta.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"tarjeta", type text},
+						{"inicio_semana", type date},
+						{"imagen", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

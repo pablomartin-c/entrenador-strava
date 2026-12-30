@@ -1,0 +1,103 @@
+relationship 3559d999-a71e-5ba5-891f-148ff0004c58
+	fromColumn: fct_actividad.fecha
+	toColumn: dim_calendario.fecha
+
+relationship f7d30d6b-1378-5587-a421-cef950ff2d5b
+	fromColumn: fct_actividad.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship 14d094b0-39d7-5f3e-b860-a313b70607ff
+	fromColumn: fct_actividad.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship 376d5b32-af69-5b6d-ae41-3177b3d73c67
+	fromColumn: fct_vuelta.fecha
+	toColumn: dim_calendario.fecha
+
+relationship cd907bf0-7147-5363-ad7a-5871e5311338
+	fromColumn: fct_vuelta.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship 7c31fd27-d66a-508d-a1ad-e5d8d03fa248
+	fromColumn: fct_vuelta.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship 0fad3c17-46cb-5564-9a58-25555cfaa15a
+	fromColumn: fct_mejor_esfuerzo.fecha
+	toColumn: dim_calendario.fecha
+
+relationship d9b486a3-07fd-533b-8069-a5d28aa38c30
+	fromColumn: fct_mejor_esfuerzo.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship 49d88a7a-0d8a-5ba4-b62a-069ea7efe747
+	fromColumn: fct_mejor_esfuerzo.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship c094bc34-5148-5f1e-904f-6d5c2b3cd8c7
+	fromColumn: fct_segmento.fecha
+	toColumn: dim_calendario.fecha
+
+relationship 25507dbc-3a1c-5d07-9bde-e5def294ad52
+	fromColumn: fct_segmento.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship 485db9f8-d21e-5385-88e0-fbe7b2833042
+	fromColumn: fct_segmento.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship 2f5907e4-1878-5f33-aa60-46686a637bba
+	fromColumn: fct_serie_fuerza.fecha
+	toColumn: dim_calendario.fecha
+
+relationship e399e52d-8084-5d30-a44a-e48b07f8387f
+	fromColumn: fct_serie_fuerza.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship dca3c80b-031d-5058-8072-98d9f5ec59cb
+	fromColumn: fct_serie_fuerza.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship dfca1595-196e-536a-ba24-d2878a1ca9fd
+	fromColumn: fct_marca_oficial.fecha
+	toColumn: dim_calendario.fecha
+
+relationship bca5264d-a385-511f-950d-e52299cbd3f2
+	fromColumn: fct_marca_oficial.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship f86b09a0-26b4-5dc1-9552-0a7346aae0ff
+	fromColumn: fct_plan.fecha
+	toColumn: dim_calendario.fecha
+
+relationship 8f1768bf-382c-5ca4-91ad-f0c02a5e3a87
+	fromColumn: fct_plan.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship fd29bc40-ab8f-5222-9452-f5fecee8350a
+	fromColumn: fct_muestra.fecha
+	toColumn: dim_calendario.fecha
+
+relationship 8378f34d-6e80-5b50-8068-3d5413e196b6
+	fromColumn: fct_muestra.deporte
+	toColumn: dim_tipo_entreno.deporte
+
+relationship 5d76ed64-0ac5-536d-98fd-bea1e5b23be5
+	fromColumn: fct_muestra.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship 3cca2eee-94db-5724-9bd3-09243facf688
+	fromColumn: fct_analisis.actividad_id
+	toColumn: dim_actividad.actividad_id
+
+relationship 50b720fa-ead4-51f8-8865-3c43ce305384
+	fromColumn: fct_actividad.zapatilla_id
+	toColumn: dim_zapatilla.zapatilla_id
+
+relationship 45554494-6a4e-5342-b724-392a02c0c268
+	fromColumn: fct_serie_fuerza.ejercicio
+	toColumn: dim_ejercicio.ejercicio
+
+relationship c6a781ac-6345-53bd-a7b0-55bfc7e21c55
+	fromColumn: fct_muestra.zona_fc
+	toColumn: dim_zona_fc.zona_fc

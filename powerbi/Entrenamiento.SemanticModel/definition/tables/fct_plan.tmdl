@@ -1,0 +1,87 @@
+/// Una fila por semana y tipo.
+table fct_plan
+	lineageTag: 785e6144-64ef-521e-8317-3d4f56799d94
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: f28ae36f-5e1e-5572-a97c-e9d82b3c60ae
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: 15b466d9-d6e5-54e1-b964-23c445ceeae9
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column sesiones_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 34735af1-4b51-5926-adbf-86094417cba2
+		summarizeBy: none
+		sourceColumn: sesiones_min
+
+		annotation SummarizationSetBy = User
+
+	column sesiones_max
+		dataType: int64
+		formatString: 0
+		lineageTag: bf30281d-916b-5064-a4ee-8ccf984391b8
+		summarizeBy: none
+		sourceColumn: sesiones_max
+
+		annotation SummarizationSetBy = User
+
+	column sesiones_hechas
+		dataType: int64
+		formatString: 0
+		lineageTag: c3128168-18a2-5b13-886c-66cc2efcfbe7
+		summarizeBy: none
+		sourceColumn: sesiones_hechas
+
+		annotation SummarizationSetBy = User
+
+	column sesiones_que_cuentan
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b12203b-8efa-5299-962b-899be472a6eb
+		summarizeBy: none
+		sourceColumn: sesiones_que_cuentan
+
+		annotation SummarizationSetBy = User
+
+	column semana_cerrada
+		dataType: boolean
+		lineageTag: c1fe592b-e138-5aa9-8462-c724cef9497f
+		summarizeBy: none
+		sourceColumn: semana_cerrada
+
+		annotation SummarizationSetBy = User
+
+	partition fct_plan = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_plan.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"deporte", type text},
+						{"sesiones_min", Int64.Type},
+						{"sesiones_max", Int64.Type},
+						{"sesiones_hechas", Int64.Type},
+						{"sesiones_que_cuentan", Int64.Type},
+						{"semana_cerrada", type logical}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

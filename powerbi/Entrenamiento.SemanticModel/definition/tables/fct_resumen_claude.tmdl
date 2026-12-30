@@ -1,0 +1,53 @@
+table fct_resumen_claude
+	lineageTag: b1ddf500-2202-5ddc-9964-378e769a3ed4
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2be287a0-597d-5319-87ea-f002b15b04ce
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column resumen
+		dataType: string
+		lineageTag: fe66e32a-b29e-5a54-bb8c-fa7e83d39576
+		summarizeBy: none
+		sourceColumn: resumen
+
+		annotation SummarizationSetBy = User
+
+	column consejo
+		dataType: string
+		lineageTag: 9453f8ae-aa39-5cde-b958-30f8ba40bcff
+		summarizeBy: none
+		sourceColumn: consejo
+
+		annotation SummarizationSetBy = User
+
+	column comprobado
+		dataType: string
+		lineageTag: 47f4ae48-0093-5858-89e8-6cd29c1dc1a1
+		summarizeBy: none
+		sourceColumn: comprobado
+
+		annotation SummarizationSetBy = User
+
+	partition fct_resumen_claude = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_resumen_claude.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"resumen", type text},
+						{"consejo", type text},
+						{"comprobado", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

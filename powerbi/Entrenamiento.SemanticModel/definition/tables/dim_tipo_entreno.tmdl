@@ -1,0 +1,33 @@
+table dim_tipo_entreno
+	lineageTag: a313a7ed-2a0c-5869-99b8-b5f26be8dbfc
+
+	column deporte
+		dataType: string
+		isKey
+		lineageTag: 8108874b-5406-5b42-b098-bd3fa1323102
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column grupo
+		dataType: string
+		lineageTag: 868320bd-7481-511a-a650-e636a0414863
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = User
+
+	partition dim_tipo_entreno = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_tipo_entreno.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"deporte", type text},
+						{"grupo", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

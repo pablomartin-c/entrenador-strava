@@ -1,0 +1,229 @@
+table dim_calendario
+	lineageTag: 46acaf55-569a-5f9f-989a-c46bf4cedadf
+	dataCategory: Time
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 74c1a666-1fa9-5d91-b2b6-9f83459669b5
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: e6296835-0b99-5aa5-88cc-7ed4f86719cd
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 69f54890-7f69-5b28-9e27-8281112d0983
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column nombre_mes
+		dataType: string
+		lineageTag: cae86764-2cc2-5ad7-b561-2275bbd93302
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column anio_mes
+		dataType: string
+		lineageTag: 74ee70bf-3af6-5c75-ba93-6fa964e20b63
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = User
+
+	column anio_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: b3190287-22de-52c4-91a6-9f711aa3abb1
+		summarizeBy: none
+		sourceColumn: anio_iso
+
+		annotation SummarizationSetBy = User
+
+	column semana_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: a1a2d584-c147-5742-8a32-33746941bead
+		summarizeBy: none
+		sourceColumn: semana_iso
+
+		annotation SummarizationSetBy = User
+
+	column anio_semana
+		dataType: string
+		lineageTag: c6a4ee8b-49f1-50a3-be67-81b797058112
+		summarizeBy: none
+		sourceColumn: anio_semana
+
+		annotation SummarizationSetBy = User
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 71234ffb-4516-51e1-bfea-2efc3e67a318
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = User
+
+	column dia_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 28cbed68-fd8a-527a-a3a0-11e4d4240c90
+		summarizeBy: none
+		sourceColumn: dia_mes
+
+		annotation SummarizationSetBy = User
+
+	column nombre_dia
+		dataType: string
+		lineageTag: 4b5fad46-3529-540b-a818-11d4f1a06e96
+		summarizeBy: none
+		sourceColumn: nombre_dia
+		sortByColumn: dia_semana
+
+		annotation SummarizationSetBy = User
+
+	column inicio_semana
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ff259c9d-ad1f-5bb0-87fd-05d3cb56e012
+		summarizeBy: none
+		sourceColumn: inicio_semana
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column semana
+		dataType: string
+		lineageTag: 9b5d66db-521d-50de-9883-7a3cf47a3a40
+		summarizeBy: none
+		sourceColumn: semana
+		sortByColumn: semana_orden
+
+		annotation SummarizationSetBy = User
+
+	column semana_orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 496a1ca1-0558-50e7-9965-b544b41a9a72
+		summarizeBy: none
+		sourceColumn: semana_orden
+
+		annotation SummarizationSetBy = User
+
+	column periodo
+		dataType: string
+		lineageTag: b962698f-b2e2-5455-b7ce-8ee49c599269
+		summarizeBy: none
+		sourceColumn: periodo
+		sortByColumn: periodo_orden
+
+		annotation SummarizationSetBy = User
+
+	column periodo_orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0688128c-83d3-55d4-9c41-89dd1423a7a5
+		summarizeBy: none
+		sourceColumn: periodo_orden
+
+		annotation SummarizationSetBy = User
+
+	column casilla
+		dataType: string
+		lineageTag: 7405d50c-2c8e-5898-b0e0-4635dfc37d13
+		summarizeBy: none
+		sourceColumn: casilla
+
+		annotation SummarizationSetBy = User
+
+	column casilla_fondo
+		dataType: string
+		isHidden
+		lineageTag: 3a41d1e6-f5f2-5a8e-b85a-10d1ff7ce36b
+		summarizeBy: none
+		sourceColumn: casilla_fondo
+
+		annotation SummarizationSetBy = User
+
+	column casilla_tinta
+		dataType: string
+		isHidden
+		lineageTag: 242d12ce-db90-530a-869b-2431eb4b15e9
+		summarizeBy: none
+		sourceColumn: casilla_tinta
+
+		annotation SummarizationSetBy = User
+
+	column forma
+		dataType: double
+		isHidden
+		lineageTag: 3cd3af57-b284-55c8-881d-ba5462d3a4e1
+		summarizeBy: none
+		sourceColumn: forma
+
+		annotation SummarizationSetBy = User
+
+	column fatiga
+		dataType: double
+		isHidden
+		lineageTag: 51f61046-4fc5-5817-a6b9-41800964d995
+		summarizeBy: none
+		sourceColumn: fatiga
+
+		annotation SummarizationSetBy = User
+
+	partition dim_calendario = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_calendario.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"anio", Int64.Type},
+						{"mes", Int64.Type},
+						{"nombre_mes", type text},
+						{"anio_mes", type text},
+						{"anio_iso", Int64.Type},
+						{"semana_iso", Int64.Type},
+						{"anio_semana", type text},
+						{"dia_semana", Int64.Type},
+						{"dia_mes", Int64.Type},
+						{"nombre_dia", type text},
+						{"inicio_semana", type date},
+						{"semana", type text},
+						{"semana_orden", Int64.Type},
+						{"periodo", type text},
+						{"periodo_orden", Int64.Type},
+						{"casilla", type text},
+						{"casilla_fondo", type text},
+						{"casilla_tinta", type text},
+						{"forma", type number},
+						{"fatiga", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

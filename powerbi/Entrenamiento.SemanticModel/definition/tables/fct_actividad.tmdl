@@ -1,0 +1,222 @@
+table fct_actividad
+	lineageTag: 2887ee67-7400-5265-9bc5-3ed7a42b120a
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: ec74dec8-6dc1-5ee3-a0ba-dfac25db582b
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 5f300ded-9090-5c61-b1f0-f90bcdcf9b4c
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: 6b2e95ef-09fc-51ab-8af4-c34b994865bc
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column distancia_m
+		dataType: double
+		lineageTag: ea77ee90-6266-5c10-ae33-86aad4b6175f
+		summarizeBy: none
+		sourceColumn: distancia_m
+
+		annotation SummarizationSetBy = User
+
+	column duracion_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e0f87a8-2728-5dd4-9ab5-c8dfaa0958f0
+		summarizeBy: none
+		sourceColumn: duracion_s
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_movimiento_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 62533123-2c60-5a45-882c-c02e7018c696
+		summarizeBy: none
+		sourceColumn: tiempo_movimiento_s
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_total_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 056113a2-737f-5e17-971e-3d4b52110a86
+		summarizeBy: none
+		sourceColumn: tiempo_total_s
+
+		annotation SummarizationSetBy = User
+
+	column desnivel_m
+		dataType: double
+		lineageTag: 7bf07b98-e802-5700-9a2c-5e522d1c6b77
+		summarizeBy: none
+		sourceColumn: desnivel_m
+
+		annotation SummarizationSetBy = User
+
+	column fc_media
+		dataType: double
+		lineageTag: 7108beb2-810b-5981-aa56-83f61e3ba31c
+		summarizeBy: none
+		sourceColumn: fc_media
+
+		annotation SummarizationSetBy = User
+
+	column fc_max
+		dataType: double
+		lineageTag: ef308ff4-4979-5ac3-b4e2-d2451409382b
+		summarizeBy: none
+		sourceColumn: fc_max
+
+		annotation SummarizationSetBy = User
+
+	column cadencia_media
+		dataType: double
+		lineageTag: dfbac2ce-c22a-5dac-931c-51cff629227a
+		summarizeBy: none
+		sourceColumn: cadencia_media
+
+		annotation SummarizationSetBy = User
+
+	column potencia_media_w
+		dataType: double
+		lineageTag: 2f3b6d27-38c3-5b06-b61c-9d95261e52b6
+		summarizeBy: none
+		sourceColumn: potencia_media_w
+
+		annotation SummarizationSetBy = User
+
+	column temperatura_media_c
+		dataType: double
+		lineageTag: 33b39990-1a38-50ec-96a7-1640c6bf7bd2
+		summarizeBy: none
+		sourceColumn: temperatura_media_c
+
+		annotation SummarizationSetBy = User
+
+	column calorias
+		dataType: double
+		lineageTag: a8b6aa0a-7cfc-5196-97cc-d3b12f3f86f9
+		summarizeBy: none
+		sourceColumn: calorias
+
+		annotation SummarizationSetBy = User
+
+	column esfuerzo_relativo
+		dataType: double
+		lineageTag: e9d6af29-9d1d-5f58-bc88-4ae4253c421a
+		summarizeBy: none
+		sourceColumn: esfuerzo_relativo
+
+		annotation SummarizationSetBy = User
+
+	column esfuerzo_percibido
+		dataType: double
+		lineageTag: 842eed6e-727d-5f32-ab9c-f13f46a8df97
+		summarizeBy: none
+		sourceColumn: esfuerzo_percibido
+
+		annotation SummarizationSetBy = User
+
+	column carga_pulso
+		dataType: double
+		lineageTag: 666f14e4-aec4-5c10-8149-8f68816b4730
+		summarizeBy: none
+		sourceColumn: carga_pulso
+
+		annotation SummarizationSetBy = User
+
+	column distancia_llana_m
+		dataType: double
+		lineageTag: 26d07f40-33ce-570a-907e-5e1f6f2433b6
+		summarizeBy: none
+		sourceColumn: distancia_llana_m
+
+		annotation SummarizationSetBy = User
+
+	column zapatilla_id
+		dataType: string
+		isHidden
+		lineageTag: 76dd1cf4-6115-500f-b75d-f28b85b248c2
+		summarizeBy: none
+		sourceColumn: zapatilla_id
+
+		annotation SummarizationSetBy = User
+
+	column gps_completo
+		dataType: boolean
+		lineageTag: 7db4a26e-b9b0-5388-bde3-3c850623da16
+		summarizeBy: none
+		sourceColumn: gps_completo
+
+		annotation SummarizationSetBy = User
+
+	column carga_cardio_polar
+		dataType: double
+		lineageTag: 63fb885d-8dfe-5374-9a76-7294259bcd93
+		summarizeBy: none
+		sourceColumn: carga_cardio_polar
+
+		annotation SummarizationSetBy = User
+
+	column carga_esfuerzo
+		dataType: double
+		lineageTag: d9970b46-a184-50ce-aedb-3d8391b6e872
+		summarizeBy: none
+		sourceColumn: carga_esfuerzo
+
+		annotation SummarizationSetBy = User
+
+	partition fct_actividad = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_actividad.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"fecha", type date},
+						{"deporte", type text},
+						{"distancia_m", type number},
+						{"duracion_s", Int64.Type},
+						{"tiempo_movimiento_s", Int64.Type},
+						{"tiempo_total_s", Int64.Type},
+						{"desnivel_m", type number},
+						{"fc_media", type number},
+						{"fc_max", type number},
+						{"cadencia_media", type number},
+						{"potencia_media_w", type number},
+						{"temperatura_media_c", type number},
+						{"calorias", type number},
+						{"esfuerzo_relativo", type number},
+						{"esfuerzo_percibido", type number},
+						{"carga_pulso", type number},
+						{"distancia_llana_m", type number},
+						{"zapatilla_id", type text},
+						{"gps_completo", type logical},
+						{"carga_cardio_polar", type number},
+						{"carga_esfuerzo", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

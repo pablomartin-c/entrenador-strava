@@ -1,0 +1,87 @@
+table fct_mejor_esfuerzo
+	lineageTag: 06337919-99ab-52f0-b16d-341752f0424c
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: 8ea12897-91e4-56ff-8521-654f0b201c9e
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: d1db3547-912b-5065-beef-90a86d59f7b2
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: b752e1ec-4831-5a3e-8c6b-9d696d8c73ef
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	column prueba
+		dataType: string
+		lineageTag: a86f5058-64ad-52d0-8d45-46d107290a4a
+		summarizeBy: none
+		sourceColumn: prueba
+		sortByColumn: orden_prueba
+
+		annotation SummarizationSetBy = User
+
+	column distancia_m
+		dataType: double
+		lineageTag: 9e80f85d-2382-5733-b5fc-a98b97cc9b48
+		summarizeBy: none
+		sourceColumn: distancia_m
+
+		annotation SummarizationSetBy = User
+
+	column tiempo_s
+		dataType: int64
+		formatString: 0
+		lineageTag: e36e6617-b8db-5060-b93e-7838757aae96
+		summarizeBy: none
+		sourceColumn: tiempo_s
+
+		annotation SummarizationSetBy = User
+
+	column orden_prueba
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0221cb3-b077-55cb-9396-bfc5a22641f2
+		summarizeBy: none
+		sourceColumn: orden_prueba
+
+		annotation SummarizationSetBy = User
+
+	partition fct_mejor_esfuerzo = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_mejor_esfuerzo.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"actividad_id", type text},
+						{"fecha", type date},
+						{"deporte", type text},
+						{"prueba", type text},
+						{"distancia_m", type number},
+						{"tiempo_s", Int64.Type},
+						{"orden_prueba", Int64.Type}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

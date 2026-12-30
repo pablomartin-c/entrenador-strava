@@ -1,0 +1,200 @@
+/// Sueño, recuperación y pulso de cada día, de Polar.
+table fct_salud
+	lineageTag: 29fafd65-57c8-5d60-a7b4-a197842a058f
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: aee4ba48-832b-510a-8707-b9bf953083ff
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sueno_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 075729e1-898d-5516-9d28-7c7d29cd71de
+		summarizeBy: none
+		sourceColumn: sueno_s
+
+		annotation SummarizationSetBy = User
+
+	column sueno_puntos
+		dataType: double
+		lineageTag: 9f6edb4f-9b0d-5e3c-a71a-6c4b8fb6d94e
+		summarizeBy: none
+		sourceColumn: sueno_puntos
+
+		annotation SummarizationSetBy = User
+
+	column recuperacion
+		dataType: double
+		lineageTag: 67be76d5-6d86-5dc5-b916-f7adca7d94e3
+		summarizeBy: none
+		sourceColumn: recuperacion
+
+		annotation SummarizationSetBy = User
+
+	column carga_sna
+		dataType: double
+		lineageTag: 39f5351f-bdb2-54f7-9404-b599b62f6d1f
+		summarizeBy: none
+		sourceColumn: carga_sna
+
+		annotation SummarizationSetBy = User
+
+	column pulso_noche
+		dataType: double
+		lineageTag: 60da4675-8c1e-5a80-8782-8c0f8ca0eba3
+		summarizeBy: none
+		sourceColumn: pulso_noche
+
+		annotation SummarizationSetBy = User
+
+	column variabilidad_ms
+		dataType: double
+		lineageTag: b622f48d-609a-5b30-a81f-95febda1dcfe
+		summarizeBy: none
+		sourceColumn: variabilidad_ms
+
+		annotation SummarizationSetBy = User
+
+	column respiracion
+		dataType: double
+		lineageTag: 5e1e0414-2b4a-54a8-83ff-0545f10cc103
+		summarizeBy: none
+		sourceColumn: respiracion
+
+		annotation SummarizationSetBy = User
+
+	column pasos
+		dataType: double
+		lineageTag: 61639282-03d1-547d-b448-61e890e6823d
+		summarizeBy: none
+		sourceColumn: pasos
+
+		annotation SummarizationSetBy = User
+
+	column calorias
+		dataType: double
+		lineageTag: 28c022f9-c23c-592d-8780-a7cb60d892b1
+		summarizeBy: none
+		sourceColumn: calorias
+
+		annotation SummarizationSetBy = User
+
+	column calorias_activas
+		dataType: double
+		lineageTag: 925c0039-78d1-5a82-8c5d-bf4abee4d9eb
+		summarizeBy: none
+		sourceColumn: calorias_activas
+
+		annotation SummarizationSetBy = User
+
+	column activo_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e9cd3ab-dd45-5115-896a-05f0ee79eb74
+		summarizeBy: none
+		sourceColumn: activo_s
+
+		annotation SummarizationSetBy = User
+
+	column carga_cardio
+		dataType: double
+		lineageTag: 54695163-c1ff-5973-a0ef-fe272f4690dc
+		summarizeBy: none
+		sourceColumn: carga_cardio
+
+		annotation SummarizationSetBy = User
+
+	column esfuerzo_7d
+		dataType: double
+		lineageTag: 2f4bd920-df63-5ddf-ba75-ab9f6e0b3c10
+		summarizeBy: none
+		sourceColumn: esfuerzo_7d
+
+		annotation SummarizationSetBy = User
+
+	column tolerancia_28d
+		dataType: double
+		lineageTag: b579a578-5e74-5f1e-974e-6273209cbeaa
+		summarizeBy: none
+		sourceColumn: tolerancia_28d
+
+		annotation SummarizationSetBy = User
+
+	column ratio_carga
+		dataType: double
+		lineageTag: 8b23bffa-19af-561a-bc7f-4b9b2692b534
+		summarizeBy: none
+		sourceColumn: ratio_carga
+
+		annotation SummarizationSetBy = User
+
+	column estado_carga
+		dataType: string
+		lineageTag: 3d99ad30-5f11-5b32-b498-f2b65ead0297
+		summarizeBy: none
+		sourceColumn: estado_carga
+
+		annotation SummarizationSetBy = User
+
+	column pulso_minimo
+		dataType: double
+		lineageTag: cbcb9aa9-1ed6-5ce4-ad47-dd207bac711a
+		summarizeBy: none
+		sourceColumn: pulso_minimo
+
+		annotation SummarizationSetBy = User
+
+	column pulso_maximo
+		dataType: double
+		lineageTag: ca6503a4-05e5-5bd4-9de0-cb1f7da571d3
+		summarizeBy: none
+		sourceColumn: pulso_maximo
+
+		annotation SummarizationSetBy = User
+
+	column pulso_medio
+		dataType: double
+		lineageTag: 54cbe741-611c-5ee1-97e2-4ca86d241c89
+		summarizeBy: none
+		sourceColumn: pulso_medio
+
+		annotation SummarizationSetBy = User
+
+	partition fct_salud = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_salud.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"sueno_s", Int64.Type},
+						{"sueno_puntos", type number},
+						{"recuperacion", type number},
+						{"carga_sna", type number},
+						{"pulso_noche", type number},
+						{"variabilidad_ms", type number},
+						{"respiracion", type number},
+						{"pasos", type number},
+						{"calorias", type number},
+						{"calorias_activas", type number},
+						{"activo_s", Int64.Type},
+						{"carga_cardio", type number},
+						{"esfuerzo_7d", type number},
+						{"tolerancia_28d", type number},
+						{"ratio_carga", type number},
+						{"estado_carga", type text},
+						{"pulso_minimo", type number},
+						{"pulso_maximo", type number},
+						{"pulso_medio", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

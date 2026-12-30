@@ -1,0 +1,86 @@
+table fct_serie_fuerza
+	lineageTag: 96554896-9464-5c99-82f4-f072b33b7d76
+
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 2338abe2-6878-5932-a4ad-ed9725735a11
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ejercicio
+		dataType: string
+		isHidden
+		lineageTag: 1e17e6e6-5a59-5212-9b7b-dcb55841964c
+		summarizeBy: none
+		sourceColumn: ejercicio
+
+		annotation SummarizationSetBy = User
+
+	column serie
+		dataType: int64
+		formatString: 0
+		lineageTag: 0be8231e-1679-51ad-9cb5-89f8b4509161
+		summarizeBy: none
+		sourceColumn: serie
+
+		annotation SummarizationSetBy = User
+
+	column repeticiones
+		dataType: int64
+		formatString: 0
+		lineageTag: 13e2fe44-90bf-5c50-93ac-c1304efc3b97
+		summarizeBy: none
+		sourceColumn: repeticiones
+
+		annotation SummarizationSetBy = User
+
+	column peso_kg
+		dataType: double
+		lineageTag: 8788b2cd-16ca-52bf-8f19-6f6835f6d131
+		summarizeBy: none
+		sourceColumn: peso_kg
+
+		annotation SummarizationSetBy = User
+
+	column actividad_id
+		dataType: string
+		isHidden
+		lineageTag: 7832e231-97b7-5de7-b106-8f03ea9230cc
+		summarizeBy: none
+		sourceColumn: actividad_id
+
+		annotation SummarizationSetBy = User
+
+	column deporte
+		dataType: string
+		isHidden
+		lineageTag: f35cf96c-a24b-5965-9765-d55524220220
+		summarizeBy: none
+		sourceColumn: deporte
+
+		annotation SummarizationSetBy = User
+
+	partition fct_serie_fuerza = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\fct_serie_fuerza.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"fecha", type date},
+						{"ejercicio", type text},
+						{"serie", Int64.Type},
+						{"repeticiones", Int64.Type},
+						{"peso_kg", type number},
+						{"actividad_id", type text},
+						{"deporte", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

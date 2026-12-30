@@ -1,0 +1,84 @@
+/// Un músculo por fila, con sus dibujos.
+table dim_musculo
+	lineageTag: ec0cdf06-6cab-5c16-95ce-6f53597f25fb
+
+	column musculo
+		dataType: string
+		lineageTag: f9db76a7-4e04-5155-b273-3684b2f791cf
+		summarizeBy: none
+		sourceColumn: musculo
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64d07ee9-0b10-56de-93dd-42ad44ee6d20
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column series
+		dataType: double
+		lineageTag: 7ee51812-a4dd-574f-8e7c-d4ab826c845e
+		summarizeBy: none
+		sourceColumn: series
+
+		annotation SummarizationSetBy = User
+
+	column color
+		dataType: string
+		isHidden
+		lineageTag: fe5a79d3-88b9-514e-9236-40af2e2c7642
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = User
+
+	column dias_sin_trabajar
+		dataType: double
+		lineageTag: 6ab02ea4-e127-54d9-9091-8305da779f27
+		summarizeBy: none
+		sourceColumn: dias_sin_trabajar
+
+		annotation SummarizationSetBy = User
+
+	column mapa
+		dataType: string
+		isHidden
+		lineageTag: 72198728-2875-59f5-bda2-644621f81326
+		summarizeBy: none
+		sourceColumn: mapa
+
+		annotation SummarizationSetBy = User
+
+	column ejercicios
+		dataType: string
+		isHidden
+		lineageTag: 76892c1a-f608-5000-a74c-575e9d43be23
+		summarizeBy: none
+		sourceColumn: ejercicios
+
+		annotation SummarizationSetBy = User
+
+	partition dim_musculo = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_musculo.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"musculo", type text},
+						{"orden", Int64.Type},
+						{"series", type number},
+						{"color", type text},
+						{"dias_sin_trabajar", type number},
+						{"mapa", type text},
+						{"ejercicios", type text}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

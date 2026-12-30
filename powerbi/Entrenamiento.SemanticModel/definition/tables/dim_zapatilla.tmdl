@@ -1,0 +1,43 @@
+table dim_zapatilla
+	lineageTag: aaa49477-fa49-512e-98d2-f1bd5adbb84e
+
+	column zapatilla_id
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: b09e81c1-d39b-5eab-bb52-1dc2440c20aa
+		summarizeBy: none
+		sourceColumn: zapatilla_id
+
+		annotation SummarizationSetBy = User
+
+	column nombre
+		dataType: string
+		lineageTag: ebb49cd2-7b85-552f-8deb-7c9ba825cbdf
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = User
+
+	column distancia_total_m
+		dataType: double
+		lineageTag: 6f978720-0a1e-5e2e-ae58-b6f8d4f3bb70
+		summarizeBy: none
+		sourceColumn: distancia_total_m
+
+		annotation SummarizationSetBy = User
+
+	partition dim_zapatilla = m
+		mode: import
+		source =
+				let
+					Origen = Parquet.Document(File.Contents(CarpetaDatos & "\dim_zapatilla.parquet")),
+					Tipos = Table.TransformColumnTypes(Origen, {
+						{"zapatilla_id", type text},
+						{"nombre", type text},
+						{"distancia_total_m", type number}
+					})
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table
